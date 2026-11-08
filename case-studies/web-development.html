@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Development Projects — Case Study | Aceya Systems</title>
+  <meta name="description" content="Explore Chisom Okafor's responsive frontend work through live previews of ScholarBridge, SynCorrazon, Phish & Port Scanner, Rock Paper Scissors, and a personality quiz." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://www.aceyasystems.com.ng/case-studies/web-development.html" />
+  <meta property="og:title" content="Web Development Projects — Case Study | Aceya Systems" />
+  <meta property="og:description" content="Responsive interfaces and interactive frontend projects, with live previews you can explore on the page." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.aceyasystems.com.ng/case-studies/web-development.html" />
+  <meta property="og:image" content="https://www.aceyasystems.com.ng/assets/images/syncorrazonlanding.png" />
+  <meta property="og:site_name" content="Aceya Systems" />
+  <meta name="theme-color" content="#0D0F0E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="icon" type="image/svg+xml" href="../assets/logos/lemon-spade.svg.svg" />
+  <style>
+    .project-showcase {
+      display: grid;
+      grid-template-columns: minmax(190px, 250px) minmax(0, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .project-picker {
+      display: grid;
+      align-content: start;
+      gap: 0.4rem;
+    }
+    .project-picker button {
+      width: 100%;
+      min-height: 48px;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: transparent;
+      color: var(--text-secondary);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+    .project-picker button[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--bg-raised);
+      color: var(--text-primary);
+    }
+    .project-picker button:focus-visible,
+    .project-links a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .project-preview {
+      min-width: 0;
+      margin: 0;
+      overflow: hidden;
+      background: var(--bg-raised);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .project-preview-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.25rem 1.25rem 1rem;
+    }
+    .project-preview-head h3 {
+      margin: 0.3rem 0 0.45rem;
+    }
+    .project-preview-head p {
+      max-width: 620px;
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+    .project-links {
+      display: flex;
+      flex: 0 0 auto;
+      gap: 1rem;
+      padding: 0.85rem 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+    .project-preview iframe {
+      display: block;
+      width: 100%;
+      height: 600px;
+      border: 0;
+      background: #fff;
+    }
+    @media (max-width: 760px) {
+      .project-showcase {
+        grid-template-columns: 1fr;
+      }
+      .project-picker {
+        display: flex;
+        overflow-x: auto;
+        padding: 0 0 0.5rem;
+      }
+      .project-picker button {
+        width: auto;
+        min-width: max-content;
+      }
+      .project-preview iframe {
+        height: 520px;
+      }
+    }
+    @media (max-width: 600px) {
+      .project-preview-head {
+        display: block;
+      }
+      .project-preview iframe {
+        height: 480px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="/" class="logo">ACEYA <span class="logo-accent">SYSTEMS</span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="https://aceyathedeveloper.vercel.app" target="_blank" rel="noopener">About</a>
+        <a href="/services.html">Services</a>
+        <a href="/case-studies.html" aria-current="page">Case Studies</a>
+        <a href="/how-we-think.html">How We Think</a>
+        <a href="/insights.html">Insights</a>
+        <a href="/contact.html" class="btn btn-primary" style="padding:0.4rem 1.2rem; font-size:0.85rem;">Start a Project</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="navBurger" class="nav-burger" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div style="padding:8rem 0 0; background:var(--bg);">
+      <div class="container">
+        <p style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--text-secondary);">
+          <a href="/" style="color:var(--text-secondary); text-decoration:none;">Home</a>
+          <span> / </span>
+          <a href="/case-studies.html" style="color:var(--text-secondary); text-decoration:none;">Case Studies</a>
+          <span> / </span>
+          <span style="color:var(--accent);">Web Development</span>
+        </p>
+      </div>
+    </div>
+
+    <section class="hero" style="min-height:auto; padding:2rem 0 4.5rem;">
+      <div class="container">
+        <div class="reveal content-narrow">
+          <span class="section-label" style="margin-bottom:0.6rem;">Frontend Development · Live Previews</span>
+          <h1 style="font-size:clamp(2rem,3.5vw,3rem); margin-bottom:1rem;">A few things I’ve built for the web.</h1>
+          <p style="font-size:1rem; color:var(--text-secondary); margin:0;">Product interfaces, small experiments, and this site. Pick one and have a look around.</p>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin:1.25rem 0 0;">
+            <span class="tag">React</span><span class="tag">Vite</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="case-section reveal" style="padding-bottom:3rem;">
+          <span class="case-label">Selected Work</span>
+          <h2>Choose a project to preview.</h2>
+          <p style="color:var(--text-secondary); max-width:760px;">These are live versions, not screenshots. Try the controls in the frame, or open a project on its own.</p>
+        </div>
+
+        <div class="project-showcase">
+          <div class="project-picker" id="projectPicker" role="group" aria-label="Choose a project preview">
+            <button type="button" data-project="scholarbridge" aria-pressed="true">ScholarBridge</button>
+            <button type="button" data-project="syncorrazon" aria-pressed="false">SynCorrazon</button>
+            <button type="button" data-project="scanner" aria-pressed="false">Phish &amp; Port Scanner</button>
+            <button type="button" data-project="rps" aria-pressed="false">Rock Paper Scissors</button>
+            <button type="button" data-project="quiz" aria-pressed="false">Personality Quiz</button>
+            <button type="button" data-project="aceya" aria-pressed="false">This Website</button>
+          </div>
+
+          <figure class="project-preview">
+            <div class="project-preview-head">
+              <div>
+                <span class="case-label" id="projectType">REACT · VITE · CSS · JAVASCRIPT</span>
+                <h3 id="projectTitle">ScholarBridge</h3>
+                <p id="projectDescription">I rebuilt this responsive scholarship-matching frontend from its Figma design.</p>
+              </div>
+            </div>
+            <iframe id="projectFrame" src="https://project-scholarbridge.vercel.app/" title="Live ScholarBridge preview" loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <figcaption class="project-links">
+              <span id="projectContribution">My part: frontend implementation and responsive refinement.</span>
+              <a id="projectOpen" href="https://project-scholarbridge.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-accent">Open live site ↗</a>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="case-section reveal" style="padding:4rem 0 0; border-bottom:none;">
+          <span class="case-label">Scope</span>
+          <h2>Frontend contributions, clearly scoped.</h2>
+          <p>SynCorrazon and Phish &amp; Port Scanner are frontend previews; both backends are still in development. I also built this Aceya Systems website, including its responsive pages and case-study layouts.</p>
+        </div>
+
+        <div class="reveal" style="margin-top:2rem; padding:2.5rem 2rem; background:var(--bg-raised); border:1px solid var(--border); border-radius:8px; text-align:center;">
+          <p style="font-size:1.1rem; color:var(--text-primary); margin-bottom:0.25rem;">Have a product interface to build?</p>
+          <p style="color:var(--text-secondary); font-size:0.9rem; max-width:600px; margin:0 auto;">From a design file to a responsive deployed frontend, let's make the next experience clear and usable.</p>
+          <a href="/contact.html" class="btn btn-primary" style="margin-top:1rem;">Start a Project →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Aceya Systems. Built by <a href="https://aceyathedeveloper.vercel.app" target="_blank" rel="noopener" class="text-accent">Aceya</a>.</p>
+      <div class="footer-links">
+        <a href="/services.html">Services</a><a href="/case-studies.html">Case Studies</a><a href="/how-we-think.html">How We Think</a><a href="/insights.html">Insights</a><a href="/contact.html">Contact</a>
+        <a href="https://aceyaai.substack.com" target="_blank" rel="noopener">Substack</a><a href="https://www.linkedin.com/in/chisom-okafor-5859b93a8" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/aceyatech-ui" target="_blank" rel="noopener">GitHub</a><a href="https://www.instagram.com/aceyathedeveloper/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const projectDetails = {
+      scholarbridge: {
+        title: "ScholarBridge",
+        type: "REACT · VITE · CSS · JAVASCRIPT",
+        description: "I rebuilt this responsive scholarship-matching frontend from its Figma design.",
+        contribution: "My part: frontend implementation and responsive refinement.",
+        url: "https://project-scholarbridge.vercel.app/",
+        action: "Open live site"
+      },
+      syncorrazon: {
+        title: "SynCorrazon",
+        type: "REACT · VITE · CSS · JAVASCRIPT",
+        description: "A watch-together frontend designed for people to enjoy YouTube together, with low-data use in mind.",
+        contribution: "I built the frontend. The backend is still in development.",
+        url: "https://syncorrazon-frontend.vercel.app/",
+        action: "Open live site"
+      },
+      scanner: {
+        title: "Phish & Port Scanner",
+        type: "SECURITY UI · VERCEL",
+        description: "A frontend for exploring URL, domain, and IP security checks.",
+        contribution: "I built the frontend and its preview site. The backend is still in development.",
+        url: "https://phish-port-scanner.vercel.app/",
+        action: "Open live site"
+      },
+      rps: {
+        title: "Rock Paper Scissors",
+        type: "INTERACTIVE GAME · HTML · CSS",
+        description: "A browser game with clear move choices, score tracking, and immediate feedback.",
+        contribution: "I built the interface and the in-game feedback.",
+        url: "https://aceyatech-ui.github.io/Rock-Paper-Scissors-game/",
+        action: "Play in a new tab"
+      },
+      quiz: {
+        title: "The Bestiary Within",
+        type: "INTERACTIVE QUIZ · HTML · JAVASCRIPT",
+        description: "A ten-question personality quiz with a timer, score tracking, and a result at the end.",
+        contribution: "I built the responsive quiz interface and interaction flow.",
+        url: "https://aceyatech-ui.github.io/Personality-quiz-what-kind-of-animal-are-you-/",
+        action: "Take the quiz"
+      },
+      aceya: {
+        title: "Aceya Systems",
+        type: "RESPONSIVE WEBSITE · HTML · CSS · JAVASCRIPT",
+        description: "The site you’re browsing now: a multi-page home for my services, thinking, and project write-ups.",
+        contribution: "I designed and built this website, including its case-study pages.",
+        url: "https://www.aceyasystems.com.ng/",
+        action: "Open homepage"
+      }
+    };
+
+    const projectPicker = document.getElementById("projectPicker");
+    const projectFrame = document.getElementById("projectFrame");
+    const projectTitle = document.getElementById("projectTitle");
+    const projectType = document.getElementById("projectType");
+    const projectDescription = document.getElementById("projectDescription");
+    const projectContribution = document.getElementById("projectContribution");
+    const projectOpen = document.getElementById("projectOpen");
+
+    projectPicker.addEventListener("click", (event) => {
+      const selectedButton = event.target.closest("button[data-project]");
+      if (!selectedButton) return;
+
+      const project = projectDetails[selectedButton.dataset.project];
+      projectPicker.querySelectorAll("button[data-project]").forEach((button) => {
+        button.setAttribute("aria-pressed", String(button === selectedButton));
+      });
+      projectTitle.textContent = project.title;
+      projectType.textContent = project.type;
+      projectDescription.textContent = project.description;
+      projectContribution.textContent = project.contribution;
+      projectFrame.title = `Live ${project.title} preview`;
+      projectFrame.src = project.url;
+      projectOpen.href = project.url;
+      projectOpen.textContent = `${project.action} ↗`;
+    });
+  </script>
+  <script src="../script.js"></script>
+</body>
+</html>

@@ -227,6 +227,12 @@ p {
   color: #0D0F0E;
 }
 
+.nav-links a.btn-primary[aria-current='page'],
+.nav-links a.btn-primary[aria-current='page']:visited {
+  background: var(--accent);
+  color: #0D0F0E;
+}
+
 .nav-links .btn-primary:hover {
   background: var(--accent);
   color: #0D0F0E;
@@ -298,8 +304,8 @@ summary:focus-visible {
   transition: color 0.2s ease;
 }
 
-.nav-links a:hover,
-.nav-links a[aria-current='page'] {
+.nav-links a:hover:not(.btn-primary),
+.nav-links a[aria-current='page']:not(.btn-primary) {
   color: var(--accent);
 }
 

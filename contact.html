@@ -102,7 +102,7 @@
           href="/contact.html"
           aria-current="page"
           class="btn btn-primary"
-          style="padding:0.4rem 1.2rem; font-size:0.85rem;"
+          style="padding:0.4rem 1.2rem; font-size:0.85rem; color:#0D0F0E;"
         >
           Start a Project
         </a>
@@ -264,97 +264,6 @@
                 style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1.5rem;"
               >
 
-                <!-- Calendly -->
-                <div>
-
-                  <div
-                    style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;"
-                  >
-                    <span
-                      style="font-size: 1.2rem;"
-                      aria-hidden="true"
-                    >
-                      📅
-                    </span>
-
-                    <span
-                      style="font-weight: 600; color: var(--text-primary);"
-                    >
-                      Book a call
-                    </span>
-                  </div>
-
-                  <p
-                    style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.75rem;"
-                  >
-                    Choose a time that works for a 30-minute project discussion.
-                  </p>
-
-                  <a
-                    href="https://calendly.com/aceyathedev/30min"
-                    target="_blank"
-                    rel="noopener"
-                    class="btn btn-primary"
-                    style="padding:0.4rem 1.2rem; font-size:0.85rem;"
-                  >
-                    Schedule a call
-                  </a>
-
-                </div>
-
-                <!-- WhatsApp -->
-                <div>
-
-                  <div
-                    style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;"
-                  >
-                    <span
-                      style="font-size: 1.2rem;"
-                      aria-hidden="true"
-                    >
-                      📱
-                    </span>
-
-                    <span
-                      style="font-weight: 600; color: var(--text-primary);"
-                    >
-                      WhatsApp
-                    </span>
-                  </div>
-
-                  <p
-                    style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.75rem;"
-                  >
-                    Discuss your automation or software project directly.
-                  </p>
-
-                  <div
-                    style="display: flex; gap: 0.5rem; flex-wrap: wrap;"
-                  >
-
-                    <a
-                      href="https://api.whatsapp.com/send?phone=2349057533854"
-                      target="_blank"
-                      rel="noopener"
-                      class="btn btn-primary"
-                      style="padding:0.4rem 1.2rem; font-size:0.85rem;"
-                    >
-                      💬 Message on WhatsApp
-                    </a>
-
-                    <button
-                      type="button"
-                      onclick="copyNumber(this)"
-                      class="btn btn-ghost"
-                      style="padding:0.4rem 1.2rem; font-size:0.85rem;"
-                    >
-                      📋 Copy number
-                    </button>
-
-                  </div>
-
-                </div>
-
                 <!-- Email -->
                 <div>
 
@@ -375,12 +284,63 @@
                     </span>
                   </div>
 
-                  <a
-                    href="mailto:aceyathedev@gmail.com"
-                    style="color: var(--accent); font-size: 0.95rem;"
+                  <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.75rem;">
+                    <a href="mailto:aceyathedev@gmail.com" style="color:var(--accent);">aceyathedev@gmail.com</a>
+                  </p>
+
+                  <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    <a
+                      href="mailto:aceyathedev@gmail.com?subject=Project%20enquiry"
+                      class="btn btn-primary"
+                      style="padding:0.4rem 1.2rem; font-size:0.85rem;"
+                    >
+                      Send an email
+                    </a>
+                    <button
+                      type="button"
+                      onclick="copyContactValue(this, 'aceyathedev@gmail.com')"
+                      class="btn btn-ghost"
+                      style="padding:0.4rem 1.2rem; font-size:0.85rem;"
+                    >
+                      Copy email
+                    </button>
+                  </div>
+
+                </div>
+
+                <!-- WhatsApp -->
+                <div>
+
+                  <div
+                    style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;"
                   >
-                    aceyathedev@gmail.com
-                  </a>
+                    <span style="font-size: 1.2rem;" aria-hidden="true">📱</span>
+                    <span style="font-weight: 600; color: var(--text-primary);">WhatsApp</span>
+                  </div>
+
+                  <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.75rem;">
+                    Message or call <a href="tel:+2349057533854" style="color:var(--accent);">+234 905 753 3854</a>.
+                  </p>
+
+                  <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    <a
+                      href="https://api.whatsapp.com/send?phone=2349057533854"
+                      target="_blank"
+                      rel="noopener"
+                      class="btn btn-primary"
+                      style="padding:0.4rem 1.2rem; font-size:0.85rem;"
+                    >
+                      Message on WhatsApp
+                    </a>
+                    <button
+                      type="button"
+                      onclick="copyContactValue(this, '+2349057533854')"
+                      class="btn btn-ghost"
+                      style="padding:0.4rem 1.2rem; font-size:0.85rem;"
+                    >
+                      Copy number
+                    </button>
+                  </div>
 
                 </div>
 
@@ -551,50 +511,38 @@
     }
 
 
-    // ---------- Copy WhatsApp number ----------
+    // ---------- Copy contact details ----------
 
-    function copyNumber(btn) {
+    function copyContactValue(button, value) {
+      const originalText = button.textContent;
 
-      const number = '+2349057533854';
+      const showCopied = () => {
+        button.textContent = 'Copied!';
+        setTimeout(() => {
+          button.textContent = originalText;
+        }, 2000);
+      };
 
-      navigator.clipboard.writeText(number)
-        .then(() => {
-
-          const originalText = btn.textContent;
-
-          btn.textContent = '✅ Copied!';
-
-          setTimeout(() => {
-            btn.textContent = originalText;
-          }, 2000);
-
-        })
-        .catch(() => {
-
-          const textArea = document.createElement('textarea');
-
-          textArea.value = number;
-          textArea.setAttribute('readonly', '');
-          textArea.style.position = 'absolute';
-          textArea.style.left = '-9999px';
-
-          document.body.appendChild(textArea);
-
-          textArea.select();
-          document.execCommand('copy');
-
-          document.body.removeChild(textArea);
-
-          const originalText = btn.textContent;
-
-          btn.textContent = '✅ Copied!';
-
-          setTimeout(() => {
-            btn.textContent = originalText;
-          }, 2000);
-
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(value).then(showCopied).catch(() => {
+          copyContactFallback(value, showCopied);
         });
+      } else {
+        copyContactFallback(value, showCopied);
+      }
+    }
 
+    function copyContactFallback(value, onSuccess) {
+      const textArea = document.createElement('textarea');
+      textArea.value = value;
+      textArea.setAttribute('readonly', '');
+      textArea.style.position = 'absolute';
+      textArea.style.left = '-9999px';
+      document.body.appendChild(textArea);
+      textArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textArea);
+      onSuccess();
     }
 
 
@@ -679,7 +627,7 @@
         .catch(() => {
 
           feedback.textContent =
-            '❌ Something went wrong. Please try again or contact us directly on WhatsApp.';
+            '❌ Something went wrong. Please try again or email us directly at aceyathedev@gmail.com.';
 
           feedback.style.color = '#EF4444';
 
