@@ -73,7 +73,10 @@
       };
       const { error } = await client.from('client_reviews').insert(payload);
       if (error) {
-        status.textContent = 'We could not submit your review just now. Please try again in a moment.';
+        console.error('Aceya review submission failed:', error);
+        status.textContent = error.code === '42501'
+          ? 'Please check that your name has at least 2 characters and your feedback has at least 10 characters, then try again.'
+          : 'We could not submit your review just now. Please try again in a moment.';
         submit.disabled = false;
         submit.innerHTML = 'Submit your review <span aria-hidden="true">↗</span>';
         return;
