@@ -2020,3 +2020,10 @@ summary:focus-visible {
 .review-page .contact-intro { align-items:end; }
 @media(max-width:850px) { .reviews-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:560px) { .reviews-grid { grid-template-columns:1fr;gap:12px; }.review-card { padding:20px; }.rating-options { gap:7px; }.rating-options label { min-width:42px;padding:9px; } }
+
+/* Review form refinements */
+.review-form .form-row { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px; }
+.rating-options label.is-active span { color:var(--accent); }
+.rating-options label.is-active { border-color:rgba(207,250,36,.45);background:rgba(207,250,36,.055); }
+.review-form .form-footnote { gap:12px;flex-wrap:wrap; }
+@media(max-width:560px) { .review-form .form-row { grid-template-columns:1fr;gap:0; } }

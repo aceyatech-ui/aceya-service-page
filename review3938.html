@@ -25,7 +25,7 @@
     <section class="section" style="padding-top:0;">
       <div class="container review-form-container">
         <form id="reviewForm" class="contact-form refined-form review-form">
-          <div class="form-field"><label for="reviewName">Your name *</label><input id="reviewName" name="client_name" type="text" minlength="2" maxlength="80" autocomplete="name" placeholder="How should we display your name?" required /></div>
+          <div class="form-row"><div class="form-field"><label for="reviewFirstName">First name *</label><input id="reviewFirstName" name="first_name" type="text" minlength="1" maxlength="40" autocomplete="given-name" placeholder="First name" required /></div><div class="form-field"><label for="reviewLastName">Last name *</label><input id="reviewLastName" name="last_name" type="text" minlength="1" maxlength="40" autocomplete="family-name" placeholder="Last name" required /></div></div>
           <div class="form-field"><label for="reviewService">What did we work on together? *</label><select id="reviewService" name="service" required><option value="" selected disabled>Select the service</option><option>Business website</option><option>Portfolio website</option><option>E-commerce website</option><option>Landing page</option><option>Website redesign or maintenance</option><option>Business automation</option><option>Custom web application</option><option>Other</option></select></div>
           <fieldset class="rating-field"><legend>Your rating *</legend><div class="rating-options" role="radiogroup" aria-label="Rating out of five">
             <label><input type="radio" name="rating" value="1" required /><span aria-hidden="true">★</span><small>1</small></label>
@@ -34,7 +34,7 @@
             <label><input type="radio" name="rating" value="4" /><span aria-hidden="true">★</span><small>4</small></label>
             <label><input type="radio" name="rating" value="5" /><span aria-hidden="true">★</span><small>5</small></label>
           </div></fieldset>
-          <div class="form-field"><label for="reviewFeedback">Your feedback *</label><textarea id="reviewFeedback" name="feedback" rows="6" minlength="10" maxlength="1200" placeholder="What did you appreciate? How did the project go? What stood out?" required></textarea><div class="form-footnote"><span>A few honest sentences are perfect.</span><span><b id="reviewCount">0</b> / 1200</span></div></div>
+          <div class="form-field"><label for="reviewFeedback">Your feedback *</label><textarea id="reviewFeedback" name="feedback" rows="6" minlength="10" maxlength="1200" placeholder="What did you appreciate? How did the project go? What stood out?" required></textarea><div class="form-footnote"><span>A few honest sentences are perfect.</span><span><b id="reviewWordCount">0</b> words · <b id="reviewCount">0</b>/1200 characters</span></div></div>
           <div class="form-field"><label for="reviewProject">Link to the finished project <small>(optional)</small></label><input id="reviewProject" name="project_url" type="url" placeholder="https://yourwebsite.com" inputmode="url" /></div>
           <div class="review-honeypot" aria-hidden="true"><label for="reviewWebsite">Leave this field empty</label><input id="reviewWebsite" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
           <button type="submit" class="btn btn-primary form-submit" id="reviewSubmit">Submit your review <span aria-hidden="true">↗</span></button>
