@@ -43,9 +43,20 @@
   if (form) {
     const feedback = document.getElementById('reviewFeedback');
     const count = document.getElementById('reviewCount');
+    const wordCount = document.getElementById('reviewWordCount');
+    const ratingOptions = form.querySelectorAll('.rating-options label');
     const status = document.getElementById('reviewStatus');
     const submit = document.getElementById('reviewSubmit');
-    if (feedback && count) feedback.addEventListener('input', () => { count.textContent = feedback.value.length; });
+    if (feedback && count) feedback.addEventListener('input', () => {
+      count.textContent = feedback.value.length;
+      if (wordCount) wordCount.textContent = feedback.value.trim() ? feedback.value.trim().split(/\\s+/).length : 0;
+    });
+    form.querySelectorAll('input[name="rating"]').forEach((radio) => {
+      radio.addEventListener('change', () => {
+        const selected = Number(radio.value);
+        ratingOptions.forEach((label, index) => label.classList.toggle('is-active', index < selected));
+      });
+    });
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
@@ -64,7 +75,7 @@
       submit.textContent = 'Submitting…';
       status.textContent = '';
       const payload = {
-        client_name: form.elements.client_name.value.trim(),
+        client_name: [form.elements.first_name.value.trim(), form.elements.last_name.value.trim()].filter(Boolean).join(' '),
         service: form.elements.service.value,
         rating: Number(selectedRating.value),
         feedback: feedback.value.trim(),
@@ -83,6 +94,8 @@
       }
       form.reset();
       if (count) count.textContent = '0';
+      if (wordCount) wordCount.textContent = '0';
+      ratingOptions.forEach((label) => label.classList.remove('is-active'));
       status.textContent = 'Thank you. Your review has been published on the Aceya Systems website.';
       submit.textContent = 'Review submitted';
     });
