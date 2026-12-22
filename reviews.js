@@ -58,9 +58,14 @@
       });
     });
 
+    let submissionInProgress = false;
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      if (form.elements.website.value.trim()) return;
+      if (submissionInProgress || form.elements.website.value.trim()) return;
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
       const selectedRating = form.querySelector('input[name="rating"]:checked');
       if (!selectedRating) {
         status.textContent = 'Please choose a star rating.';
@@ -71,8 +76,8 @@
         status.textContent = 'Please enter a valid project link beginning with https://';
         return;
       }
+      submissionInProgress = true;
       submit.disabled = true;
-      submit.textContent = 'Submitting…';
       status.textContent = '';
       const payload = {
         client_name: [form.elements.first_name.value.trim(), form.elements.last_name.value.trim()].filter(Boolean).join(' '),
@@ -86,10 +91,10 @@
       if (error) {
         console.error('Aceya review submission failed:', error);
         status.textContent = error.code === '42501'
-          ? 'Please check that your name has at least 2 characters and your feedback has at least 10 characters, then try again.'
+          ? 'We could not save your review because submissions are temporarily unavailable. Please try again later.'
           : 'We could not submit your review just now. Please try again in a moment.';
+        submissionInProgress = false;
         submit.disabled = false;
-        submit.innerHTML = 'Submit your review <span aria-hidden="true">↗</span>';
         return;
       }
       form.reset();
