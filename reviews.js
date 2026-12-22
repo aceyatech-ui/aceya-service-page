@@ -49,7 +49,7 @@
     const submit = document.getElementById('reviewSubmit');
     if (feedback && count) feedback.addEventListener('input', () => {
       count.textContent = feedback.value.length;
-      if (wordCount) wordCount.textContent = feedback.value.trim() ? feedback.value.trim().split(/\\s+/).length : 0;
+      if (wordCount) wordCount.textContent = feedback.value.trim() ? feedback.value.trim().split(/\s+/).length : 0;
     });
     form.querySelectorAll('input[name="rating"]').forEach((radio) => {
       radio.addEventListener('change', () => {
