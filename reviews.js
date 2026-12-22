@@ -1,0 +1,89 @@
+(function () {
+  const config = window.ACEYA_REVIEWS_CONFIG;
+  if (!config || !window.supabase) return;
+  const client = window.supabase.createClient(config.url, config.key);
+
+  const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[char]));
+
+  const stars = (rating) => '★'.repeat(Number(rating)) + '☆'.repeat(5 - Number(rating));
+  const safeProjectUrl = (value) => {
+    try {
+      const url = new URL(value);
+      return ['http:', 'https:'].includes(url.protocol) ? url.href : '';
+    } catch { return ''; }
+  };
+
+  async function loadReviews() {
+    const list = document.getElementById('reviewsList');
+    if (!list) return;
+    const { data, error } = await client
+      .from('client_reviews')
+      .select('id, client_name, service, rating, feedback, project_url, created_at')
+      .eq('status', 'published')
+      .order('created_at', { ascending: false })
+      .limit(12);
+
+    if (error || !data || !data.length) {
+      list.innerHTML = '<p class="reviews-empty">Client feedback will appear here as reviews come in.</p>';
+      return;
+    }
+
+    list.innerHTML = data.map((review) => {
+      const projectUrl = safeProjectUrl(review.project_url || '');
+      const projectLink = projectUrl
+        ? '<a class="review-project-link" href="' + escapeHtml(projectUrl) + '" target="_blank" rel="noopener noreferrer">View project ↗</a>'
+        : '';
+      return '<article class="review-card"><div class="review-card-stars" aria-label="' + Number(review.rating) + ' out of 5 stars">' + stars(review.rating) + '</div><blockquote>' + escapeHtml(review.feedback) + '</blockquote><div class="review-card-footer"><div><strong>' + escapeHtml(review.client_name) + '</strong><span>' + escapeHtml(review.service) + '</span></div>' + projectLink + '</div></article>';
+    }).join('');
+  }
+
+  const form = document.getElementById('reviewForm');
+  if (form) {
+    const feedback = document.getElementById('reviewFeedback');
+    const count = document.getElementById('reviewCount');
+    const status = document.getElementById('reviewStatus');
+    const submit = document.getElementById('reviewSubmit');
+    if (feedback && count) feedback.addEventListener('input', () => { count.textContent = feedback.value.length; });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (form.elements.website.value.trim()) return;
+      const selectedRating = form.querySelector('input[name="rating"]:checked');
+      if (!selectedRating) {
+        status.textContent = 'Please choose a star rating.';
+        return;
+      }
+      const projectValue = form.elements.project_url.value.trim();
+      if (projectValue && !safeProjectUrl(projectValue)) {
+        status.textContent = 'Please enter a valid project link beginning with https://';
+        return;
+      }
+      submit.disabled = true;
+      submit.textContent = 'Submitting…';
+      status.textContent = '';
+      const payload = {
+        client_name: form.elements.client_name.value.trim(),
+        service: form.elements.service.value,
+        rating: Number(selectedRating.value),
+        feedback: feedback.value.trim(),
+        project_url: projectValue || null,
+        status: 'published'
+      };
+      const { error } = await client.from('client_reviews').insert(payload);
+      if (error) {
+        status.textContent = 'We could not submit your review just now. Please try again in a moment.';
+        submit.disabled = false;
+        submit.innerHTML = 'Submit your review <span aria-hidden="true">↗</span>';
+        return;
+      }
+      form.reset();
+      if (count) count.textContent = '0';
+      status.textContent = 'Thank you. Your review has been published on the Aceya Systems website.';
+      submit.textContent = 'Review submitted';
+    });
+  }
+
+  loadReviews();
+})();
